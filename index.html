@@ -16,26 +16,51 @@
 
 <body>
 
+<!-- 🔥 POPUP ALERT -->
+<div id="tempAlert" class="alert">
+  <span>⚠️ Suhu terlalu tinggi!</span>
+  <button onclick="closeAlert()">Close</button>
+</div>
+
 <div class="app">
+
+<!-- ================= DASHBOARD PAGE ================= -->
+<div id="dashboardPage" class="page active">
 
 <!-- HEADER -->
 <div class="header">
   <div class="top">
     <span>☰</span>
-    <span id="wifi" class="wifi offline"></span>
+    
   </div>
   <h1>IoT Monitoring</h1>
   <p>Suhu & Kelembapan</p>
 </div>
 
-<!-- STATUS -->
+<!-- ================= STATUS ================= -->
 <div class="card status">
-  <div class="wifi-icon"></div>
+
+  <!-- ✅ WIFI LOGO DI SINI -->
+  <div class="wifi-box">
+    <img id="wifi" src="wifi.jpg" class="wifi-icon">
+  </div>
+
   <div>
     <h3>Status Koneksi</h3>
     <p id="statusText">Disconnected</p>
   </div>
+
   <div id="badge" class="badge off">OFF</div>
+
+</div>
+<!-- ✅ BUTTON DIPINDAHKAN KE SINI -->
+<div class="buttons">
+  <button id="btnConnect" class="connect" onclick="connectMQTT()">
+    <span id="connectText">CONNECT</span>
+    <span id="loader" class="loader hidden"></span>
+  </button>
+
+  <button id="btnDisconnect" class="disconnect" onclick="disconnectMQTT()">DISCONNECT</button>
 </div>
 
 <!-- GAUGE -->
@@ -49,7 +74,6 @@
 </svg>
 <div class="value" id="suhu">0°C</div>
 <p class="statusText">Normal</p>
-<small>Ideal: 18 - 30 °C</small>
 </div>
 
 <div class="card gauge">
@@ -59,25 +83,44 @@
 <path id="humArc" class="fg blue" d="M10 100 A90 90 0 0 1 190 100"/>
 </svg>
 <div class="value" id="hum">0%</div>
-<p class="statusText">Normal</p>
-<small>Ideal: 40 - 70 %</small>
-</div>
 
 </div>
 
-<!-- MODE -->
+</div>
+
+<!-- MODE CONTROL -->
+<div class="card mode-card">
+  <h3>Mode Control</h3>
+
+  <div class="mode-center">
+    <button id="autoBtn" onclick="setMode('auto')" class="mode-btn auto">AUTO</button>
+    <button id="manualBtn" onclick="setMode('manual')" class="mode-btn manual">MANUAL</button>
+    <p id="modeText">Mode: -</p>
+  </div>
+</div>
+
+<!-- GRAFIK -->
 <div class="card">
-<h3>Mode Control</h3>
-<div class="mode">
-<button id="autoBtn" onclick="setMode('auto')">AUTO</button>
-<button id="manualBtn" onclick="setMode('manual')">MANUAL</button>
+<h3>Grafik</h3>
+<canvas id="chart"></canvas>
 </div>
-<p id="modeText">Mode: -</p>
+
+<!-- ================= 🔥 LDR CARD ================= -->
+<div id="ldrCard" class="card ldr-card gelap">
+
+  <h3>KONDISI CAHAYA</h3>
+
+  <div class="ldr-content">
+    <div id="ldrIcon" class="ldr-icon">🌙</div>
+    <div id="ldrText" class="ldr-text">Gelap</div>
+  </div>
+
 </div>
 
 <!-- RELAY -->
 <div class="card">
 <h3>Device Control</h3>
+
 <div class="relay-grid">
 
 <div class="relay">
@@ -115,28 +158,49 @@
 </div>
 </div>
 
-<!-- BUTTON -->
-<div class="buttons">
-<button class="connect" onclick="connectMQTT()">CONNECT</button>
-<button class="disconnect" onclick="disconnectMQTT()">DISCONNECT</button>
-</div>
-
 <!-- UPDATE -->
 <div class="card update">
 🕒 Update Terakhir<br>
 <span id="time">-</span>
 </div>
 
-<!-- GRAFIK -->
-<div class="card">
-<h3>Grafik</h3>
-<canvas id="chart"></canvas>
 </div>
 
-<!-- NAVBAR -->
+<!-- ================= DATA SENSOR PAGE ================= -->
+<div id="dataPage" class="page">
+
+<div class="header">
+  <h2>Data Sensor</h2>
+</div>
+
+<div class="card table-card">
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Suhu (°C)</th>
+<th>Waktu</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+
+</div>
+
+<!-- ================= NAVBAR ================= -->
 <div class="navbar">
-<div class="active">🏠</div>
-<div>📊</div>
+
+<div class="nav-item active" onclick="showPage('dashboardPage', this)">
+  🏠
+  <div>Dashboard</div>
+</div>
+
+<div class="nav-item" onclick="showPage('dataPage', this)">
+  📊
+  <div>Data</div>
+</div>
+
 </div>
 
 </div>
