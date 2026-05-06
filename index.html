@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IoT Monitoring</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="top">
+    <span>☰</span>
+    <span id="wifi" class="wifi offline"></span>
+  </div>
+  <h1>IoT Monitoring</h1>
+  <p>Suhu & Kelembapan</p>
+</div>
+
+<!-- STATUS -->
+<div class="card status">
+  <div class="wifi-icon"></div>
+  <div>
+    <h3>Status Koneksi</h3>
+    <p id="statusText">Disconnected</p>
+  </div>
+  <div id="badge" class="badge off">OFF</div>
+</div>
+
+<!-- GAUGE -->
+<div class="grid">
+
+<div class="card gauge">
+<h3>SUHU</h3>
+<svg viewBox="0 0 200 120">
+<path class="bg" d="M10 100 A90 90 0 0 1 190 100"/>
+<path id="suhuArc" class="fg orange" d="M10 100 A90 90 0 0 1 190 100"/>
+</svg>
+<div class="value" id="suhu">0°C</div>
+<p class="statusText">Normal</p>
+<small>Ideal: 18 - 30 °C</small>
+</div>
+
+<div class="card gauge">
+<h3>KELEMBAPAN</h3>
+<svg viewBox="0 0 200 120">
+<path class="bg" d="M10 100 A90 90 0 0 1 190 100"/>
+<path id="humArc" class="fg blue" d="M10 100 A90 90 0 0 1 190 100"/>
+</svg>
+<div class="value" id="hum">0%</div>
+<p class="statusText">Normal</p>
+<small>Ideal: 40 - 70 %</small>
+</div>
+
+</div>
+
+<!-- MODE -->
+<div class="card">
+<h3>Mode Control</h3>
+<div class="mode">
+<button id="autoBtn" onclick="setMode('auto')">AUTO</button>
+<button id="manualBtn" onclick="setMode('manual')">MANUAL</button>
+</div>
+<p id="modeText">Mode: -</p>
+</div>
+
+<!-- RELAY -->
+<div class="card">
+<h3>Device Control</h3>
+<div class="relay-grid">
+
+<div class="relay">
+<span>Relay 1</span>
+<label class="switch">
+<input type="checkbox" onchange="toggleRelay(0,this)">
+<span></span>
+</label>
+</div>
+
+<div class="relay">
+<span>Relay 2</span>
+<label class="switch">
+<input type="checkbox" onchange="toggleRelay(1,this)">
+<span></span>
+</label>
+</div>
+
+<div class="relay">
+<span>Relay 3</span>
+<label class="switch">
+<input type="checkbox" onchange="toggleRelay(2,this)">
+<span></span>
+</label>
+</div>
+
+<div class="relay">
+<span>Relay 4</span>
+<label class="switch">
+<input type="checkbox" onchange="toggleRelay(3,this)">
+<span></span>
+</label>
+</div>
+
+</div>
+</div>
+
+<!-- BUTTON -->
+<div class="buttons">
+<button class="connect" onclick="connectMQTT()">CONNECT</button>
+<button class="disconnect" onclick="disconnectMQTT()">DISCONNECT</button>
+</div>
+
+<!-- UPDATE -->
+<div class="card update">
+🕒 Update Terakhir<br>
+<span id="time">-</span>
+</div>
+
+<!-- GRAFIK -->
+<div class="card">
+<h3>Grafik</h3>
+<canvas id="chart"></canvas>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="active">🏠</div>
+<div>📊</div>
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
